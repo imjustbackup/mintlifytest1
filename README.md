@@ -1,6 +1,6 @@
-# Self-hosted documentation site
+# LEMON Manuals MCP docs
 
-This branch converts the original Mintlify Starter Kit to **Astro + Starlight** so the documentation can be built and hosted independently. Starlight uses `src/content/docs/` for documentation pages and Astro generates the production site. citeturn0search2turn0search14
+This branch moves the LEMON Manuals MCP docs from Mintlify to **Astro + Starlight** so they can be built and hosted independently. Starlight uses `src/content/docs/` for documentation pages and Astro generates the production site.
 
 ## Local development
 
@@ -35,7 +35,7 @@ docs container
 Nginx serving Astro's dist/
 ```
 
-Cloudflare Tunnel uses outbound connections, so the NAS does not need an inbound port-forwarding rule. Cloudflare's current Docker guidance recommends a remotely-managed tunnel. citeturn0search0turn0search9
+Cloudflare Tunnel uses outbound connections, so the NAS does not need an inbound port-forwarding rule. Cloudflare's current Docker guidance recommends a remotely-managed tunnel.
 
 ### 1. Create the Cloudflare tunnel
 
@@ -48,7 +48,7 @@ In Cloudflare:
 5. Set the public hostname to something such as `docs.yourdomain.com`.
 6. Set the service URL to `http://docs:80`.
 
-Cloudflare's published-application route maps the public hostname to the local service. citeturn0search1turn0search10
+Cloudflare's published-application route maps the public hostname to the local service.
 
 ### 2. Put the tunnel token in an environment file
 
@@ -85,16 +85,18 @@ Use the hostname configured in the Cloudflare tunnel, for example:
 https://docs.yourdomain.com
 ```
 
-Cloudflare handles the public HTTPS endpoint and sends traffic through the tunnel to the NAS. citeturn0search1
+Cloudflare handles the public HTTPS endpoint and sends traffic through the tunnel to the NAS.
 
 ## Files
 
 - `src/content/docs/` — documentation
 - `src/assets/logo/` — light/dark branding
-- `src/styles/custom.css` — visual customization
+- `src/components/mintlify/` — Starlight versions of the Mintlify components used by the pages
+- `src/styles/custom.css` — colors
+- `nginx.conf` — web server settings
 - `astro.config.mjs` — Starlight configuration
 - `Dockerfile` — production image
 - `docker-compose.yml` — NAS + Cloudflare deployment
 - `.env.example` — tunnel-token template
 
-The original Mintlify-specific `docs.json` remains in the repository as a reference; the self-hosted build does not require Mintlify.
+The pages were copied from the `master` branch, which Mintlify deploys. After switching over, edit them here: later Mintlify edits on `master` do not carry across. The root `docs.json`, `index.mdx` and `quickstart.mdx` are the unused starter files.

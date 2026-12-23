@@ -1,0 +1,21 @@
+---
+interface Props {
+  cols?: number;
+}
+const { cols = 2 } = Astro.props;
+---
+
+<div class="mf-card-group not-content" style={`--mf-cols: ${cols}`}><slot /></div>
+
+<style>
+  .mf-card-group {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 50rem) {
+    .mf-card-group {
+      grid-template-columns: repeat(var(--mf-cols), minmax(0, 1fr));
+    }
+  }
+</style>

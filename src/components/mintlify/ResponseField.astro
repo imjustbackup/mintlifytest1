@@ -1,0 +1,13 @@
+---
+import Field from './Field.astro';
+
+interface Props {
+  name: string;
+  type?: string;
+  required?: boolean;
+  default?: string;
+}
+const { name, type, required, default: defaultValue } = Astro.props;
+---
+
+<Field name={name} type={type} required={required} defaultValue={defaultValue}><slot /></Field>
