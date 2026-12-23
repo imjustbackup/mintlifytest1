@@ -1,0 +1,41 @@
+---
+interface Props {
+  name: string;
+  type?: string;
+  required?: boolean;
+  defaultValue?: string;
+}
+const { name, type, required, defaultValue } = Astro.props;
+---
+
+<div class="mf-field">
+  <p class="mf-field-head not-content">
+    <code>{name}</code>
+    {type && <span>{type}</span>}
+    {required && <span class="mf-required">required</span>}
+    {defaultValue !== undefined && <span>default: <code>{defaultValue}</code></span>}
+  </p>
+  <slot />
+</div>
+
+<style>
+  .mf-field {
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    padding-bottom: 1rem;
+  }
+  .mf-field-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .mf-field-head > code {
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+  .mf-required {
+    color: var(--sl-color-orange-high);
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+import Field from './Field.astro';
+
+interface Props {
+  query: string;
+  type?: string;
+  required?: boolean;
+  default?: string;
+}
+const { query, type, required, default: defaultValue } = Astro.props;
+---
+
+<Field name={query} type={type} required={required} defaultValue={defaultValue}><slot /></Field>

@@ -1,16 +1,12 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> For Mintlify product knowledge (components, configuration, writing standards),
-> install the Mintlify skill: `npx skills add https://mintlify.com/docs`
-
 # Documentation project instructions
 
 ## About this project
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
+- This is a documentation site built with Astro and Starlight
+- Pages are MDX files with YAML frontmatter in `src/content/docs/`
+- Navigation and site settings live in `astro.config.mjs`
+- Components the pages use live in `src/components/mintlify/`
+- Run `npm run build` to check changes
 
 ## Terminology
 

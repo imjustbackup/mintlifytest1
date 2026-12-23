@@ -1,0 +1,62 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+interface Props {
+  title: string;
+  icon?: string;
+  href?: string;
+}
+const { title, icon, href } = Astro.props;
+
+// Mintlify (Font Awesome) icon names mapped to Starlight's built-in set.
+const icons: Record<string, StarlightIcon> = {
+  bolt: 'rocket',
+  book: 'open-book',
+  'book-open': 'open-book',
+  car: 'information',
+  code: 'seti:code-search',
+  database: 'database',
+  'file-lines': 'document',
+  image: 'seti:image',
+  key: 'padlock',
+  list: 'list-format',
+  'magnifying-glass': 'magnifier',
+  'magnifying-glass-plus': 'magnifier',
+  'text-search': 'magnifier',
+  wrench: 'setting',
+};
+const iconName = icon ? icons[icon] : undefined;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class="mf-card" href={href}>
+  {iconName && <Icon name={iconName} size="1.5rem" color="var(--sl-color-text-accent)" />}
+  <p class="mf-card-title">{title}</p>
+  <div class="mf-card-body"><slot /></div>
+</Tag>
+
+<style>
+  .mf-card {
+    display: block;
+    margin-top: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.mf-card:hover {
+    border-color: var(--sl-color-accent);
+  }
+  .mf-card-title {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    overflow-wrap: anywhere;
+  }
+  .mf-card-body {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+</style>

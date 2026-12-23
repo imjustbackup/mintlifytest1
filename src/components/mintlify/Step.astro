@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<div class="mf-step">
+  <p class="mf-step-title">{title}</p>
+  <slot />
+</div>
+
+<style>
+  .mf-step {
+    counter-increment: mf-step;
+    position: relative;
+    margin-top: 0;
+    padding: 0 0 1.5rem 2.75rem;
+    border-inline-start: 1px solid var(--sl-color-gray-5);
+    margin-inline-start: 0.875rem;
+  }
+  .mf-step::before {
+    content: counter(mf-step);
+    position: absolute;
+    inset-inline-start: -0.875rem;
+    top: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-accent);
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+  }
+  .mf-step-title {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+</style>
